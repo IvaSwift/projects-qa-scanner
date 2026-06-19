@@ -1,0 +1,13 @@
+{
+  "name": "demo-project",
+  "version": "1.0.0",
+  "description": "Demo Node/TypeScript project for qa-scanner — contains intentional issues.",
+  "scripts": {
+    "start": "node server.js",
+    "dev":   "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

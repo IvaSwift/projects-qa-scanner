@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Intentional: missing lang attribute -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Flutter Demo</title>
+  <script src="flutter_bootstrap.js" async></script>
+</head>
+<body>
+  <div id="loading">
+    <!-- Intentional: broken image, no alt -->
+    <img src="/does-not-exist-logo.png">
+    <p>Loading…</p>
+  </div>
+  <!-- Intentional: form with no labels -->
+  <form id="contact" action="/api/contact" method="post" style="display:none">
+    <input type="text" name="name" placeholder="Name">
+    <input type="email" name="email" placeholder="Email">
+    <button type="submit">Send</button>
+  </form>
+  <script>
+    console.error('Flutter bootstrap: missing flutter_bootstrap.js in dev mode.');
+  </script>
+</body>
+</html>

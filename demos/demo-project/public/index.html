@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Intentional issue: missing lang attribute -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- Missing: <meta name="viewport"> -->
+  <title>Demo App</title>
+</head>
+<body>
+  <h1>Demo Project</h1>
+
+  <!-- Intentional: broken image, no alt attribute -->
+  <img src="/does-not-exist.png">
+
+  <!-- Intentional: form with no labels (axe-core violation) -->
+  <form action="/api/contact" method="post">
+    <input type="text"  name="name"    placeholder="Name">
+    <input type="email" name="email"   placeholder="Email">
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    // Intentional: console error on load
+    console.error('API client: failed to initialise — no base URL configured.');
+  </script>
+</body>
+</html>
