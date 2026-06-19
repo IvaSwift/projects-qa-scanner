@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Scan Report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f5f7fa; color: #222; font-size: 14px; }
+  h1   { color: #1F497D; margin-bottom: 4px; }
+  .meta { color: #888; font-size: 12px; margin-bottom: 16px; }
+  .narrative { background: #EBF2FB; border-left: 4px solid #2E75B6; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  th { background: #1F497D; color: #fff; padding: 10px 14px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td { padding: 9px 14px; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: monospace; font-size: 11px; background: #f0f4fa; padding: 2px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>🔍 QA Scan Report</h1>
+<div class="meta">Scanned: 2026-06-19T09:07:30.048Z &nbsp;·&nbsp; Target: <code>/tmp/work/qa-scanner-v2/demos/demo-project-flutter</code> &nbsp;·&nbsp; Stack: auto-detected</div>
+<div class="narrative">Scan found 1 failure(s) and 2 warning(s) across 11 total checks. 1 Critical issue(s) require immediate attention. Review Fail findings before merging or deploying.</div>
+<div class="badges"><div style="background:#D5E8D4;color:#375623;padding:8px 16px;border-radius:6px;font-weight:700;">✅ Pass: 4</div><div style="background:#FEF9E7;color:#7D6608;padding:8px 16px;border-radius:6px;font-weight:700;">⚠️ Warn: 2</div><div style="background:#F8CECC;color:#C00000;padding:8px 16px;border-radius:6px;font-weight:700;">❌ Fail: 1</div><div style="background:#F2F2F2;color:#555555;padding:8px 16px;border-radius:6px;font-weight:700;">⏭️ Skipped: 4</div><div style="background:#eee;color:#333;padding:8px 16px;border-radius:6px;font-weight:700;">Critical: 1</div><div style="background:#eee;color:#333;padding:8px 16px;border-radius:6px;font-weight:700;">Medium: 1</div><div style="background:#eee;color:#333;padding:8px 16px;border-radius:6px;font-weight:700;">Low: 1</div><div style="background:#eee;color:#333;padding:8px 16px;border-radius:6px;font-weight:700;">Info: 8</div></div>
+<table>
+  <thead><tr>
+    <th>Status</th><th>Analyser</th><th>Finding</th><th>Severity</th><th>Recommendation</th>
+  </tr></thead>
+  <tbody><tr><td colspan="5" style="background:#1F497D;color:#fff;font-weight:700;padding:10px 14px;">Code & Repository</td></tr>
+      <tr style="background:#D5E8D4">
+        <td style="color:#375623;font-weight:700;white-space:nowrap">✅ Pass</td>
+        <td><code style="font-size:11px">L1:Stack</code></td>
+        <td>Detected stack: Flutter / Dart.</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">No action needed.</td>
+      </tr>
+      <tr style="background:#D5E8D4">
+        <td style="color:#375623;font-weight:700;white-space:nowrap">✅ Pass</td>
+        <td><code style="font-size:11px">L1:Manifest</code></td>
+        <td>Dependency manifest found (pubspec.yaml).</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">—</td>
+      </tr>
+      <tr style="background:#FEF9E7">
+        <td style="color:#7D6608;font-weight:700;white-space:nowrap">⚠️ Warn</td>
+        <td><code style="font-size:11px">L1:Lockfile</code></td>
+        <td>No lock file found. Expected one of: pubspec.lock.</td>
+        <td style="font-weight:700;white-space:nowrap">Medium</td>
+        <td style="font-size:12px">Commit a lock file to ensure reproducible installs across environments.</td>
+      </tr>
+      <tr style="background:#D5E8D4">
+        <td style="color:#375623;font-weight:700;white-space:nowrap">✅ Pass</td>
+        <td><code style="font-size:11px">L1:Gitignore</code></td>
+        <td>.gitignore present.</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">—</td>
+      </tr>
+      <tr style="background:#D5E8D4">
+        <td style="color:#375623;font-weight:700;white-space:nowrap">✅ Pass</td>
+        <td><code style="font-size:11px">L1:Lint</code></td>
+        <td>Lint configuration found (analysis_options.yaml).</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">—</td>
+      </tr>
+      <tr style="background:#FEF9E7">
+        <td style="color:#7D6608;font-weight:700;white-space:nowrap">⚠️ Warn</td>
+        <td><code style="font-size:11px">L1:CI</code></td>
+        <td>No CI configuration found (.github/workflows, .gitlab-ci.yml, etc.).</td>
+        <td style="font-weight:700;white-space:nowrap">Low</td>
+        <td style="font-size:12px">Add a CI pipeline that runs install, lint, and tests on every push and pull request.</td>
+      </tr><tr><td colspan="5" style="background:#1F497D;color:#fff;font-weight:700;padding:10px 14px;">Security</td></tr>
+      <tr style="background:#F8CECC">
+        <td style="color:#C00000;font-weight:700;white-space:nowrap">❌ Fail</td>
+        <td><code style="font-size:11px">L2:Secrets</code></td>
+        <td>API key assignment detected in lib/config.dart (line 5).</td>
+        <td style="font-weight:700;white-space:nowrap">Critical</td>
+        <td style="font-size:12px">Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.</td>
+      </tr>
+      <tr style="background:#F2F2F2">
+        <td style="color:#555555;font-weight:700;white-space:nowrap">⏭️ Skipped</td>
+        <td><code style="font-size:11px">L2:CVE</code></td>
+        <td>Dependency audit not yet supported for stack "flutter" — only Node/TypeScript via npm audit.</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">Run an ecosystem-appropriate tool manually: pip-audit (Python), govulncheck (Go), OWASP dependency-check (Java).</td>
+      </tr>
+      <tr style="background:#F2F2F2">
+        <td style="color:#555555;font-weight:700;white-space:nowrap">⏭️ Skipped</td>
+        <td><code style="font-size:11px">L2:Headers</code></td>
+        <td>No reachable service — security header checks skipped.</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">Start a service and add it under "services" in config to enable runtime security checks.</td>
+      </tr>
+      <tr style="background:#F2F2F2">
+        <td style="color:#555555;font-weight:700;white-space:nowrap">⏭️ Skipped</td>
+        <td><code style="font-size:11px">L2:CORS</code></td>
+        <td>No reachable service — CORS check skipped.</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">Start a service and add it under "services" in config to enable runtime security checks.</td>
+      </tr><tr><td colspan="5" style="background:#1F497D;color:#fff;font-weight:700;padding:10px 14px;">AI Code Review</td></tr>
+      <tr style="background:#F2F2F2">
+        <td style="color:#555555;font-weight:700;white-space:nowrap">⏭️ Skipped</td>
+        <td><code style="font-size:11px">AI:LLM</code></td>
+        <td>AI-assisted code review disabled in config (ai.enabled: false).</td>
+        <td style="font-weight:700;white-space:nowrap">Info</td>
+        <td style="font-size:12px">Set ai.enabled: true and AI_API_KEY in .env to enable.</td>
+      </tr></tbody>
+</table>
+</body></html>

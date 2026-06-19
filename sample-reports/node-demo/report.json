@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "scannedAt": "2026-06-19T09:07:25.188Z",
+    "targetDir": "/tmp/work/qa-scanner-v2/demos/demo-project",
+    "stack": "auto-detected",
+    "byStatus": {
+      "Pass": 2,
+      "Warn": 5,
+      "Fail": 3,
+      "Skipped": 3
+    },
+    "bySeverity": {
+      "Critical": 3,
+      "High": 0,
+      "Medium": 2,
+      "Low": 3,
+      "Info": 5
+    },
+    "byLevel": {
+      "L1": 6,
+      "L2": 6,
+      "L3": 0,
+      "L4": 0,
+      "AI": 1
+    },
+    "narrative": "Scan found 3 failure(s) and 5 warning(s) across 13 total checks. 3 Critical issue(s) require immediate attention. Review Fail findings before merging or deploying."
+  },
+  "findings": [
+    {
+      "level": "L1",
+      "analyser": "L1:Stack",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Detected stack: Node.js / JavaScript.",
+      "recommendation": "No action needed.",
+      "timestamp": "2026-06-19T09:07:25.170Z",
+      "metadata": {
+        "primary": "node",
+        "detected": [
+          "node"
+        ]
+      }
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Manifest",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Dependency manifest found (package.json).",
+      "recommendation": "",
+      "timestamp": "2026-06-19T09:07:25.171Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lockfile",
+      "status": "Warn",
+      "severity": "Medium",
+      "finding": "No lock file found. Expected one of: package-lock.json, yarn.lock, pnpm-lock.yaml.",
+      "recommendation": "Commit a lock file to ensure reproducible installs across environments.",
+      "timestamp": "2026-06-19T09:07:25.171Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Gitignore",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No .gitignore found.",
+      "recommendation": "Add a .gitignore appropriate for your stack to avoid committing build artefacts and secrets.",
+      "timestamp": "2026-06-19T09:07:25.171Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lint",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No linter configuration found.",
+      "recommendation": "Add a linter (ESLint, Ruff, Checkstyle, etc.) and enforce it in CI.",
+      "timestamp": "2026-06-19T09:07:25.171Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:CI",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No CI configuration found (.github/workflows, .gitlab-ci.yml, etc.).",
+      "recommendation": "Add a CI pipeline that runs install, lint, and tests on every push and pull request.",
+      "timestamp": "2026-06-19T09:07:25.171Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "API key assignment detected in src/config.ts (line 8).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:07:25.187Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 8,
+        "patternId": "generic-api-key"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "Hardcoded JWT secret detected in src/config.ts (line 6).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:07:25.187Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 6,
+        "patternId": "jwt-secret"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "Hardcoded password detected in src/config.ts (line 7).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:07:25.187Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 7,
+        "patternId": "generic-password"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CVE",
+      "status": "Warn",
+      "severity": "Medium",
+      "finding": "No package-lock.json — npm audit requires a lock file.",
+      "recommendation": "Run npm install to generate one.",
+      "timestamp": "2026-06-19T09:07:25.188Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Headers",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — security header checks skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:07:25.188Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CORS",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — CORS check skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:07:25.188Z"
+    },
+    {
+      "level": "AI",
+      "analyser": "AI:LLM",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "AI-assisted code review disabled in config (ai.enabled: false).",
+      "recommendation": "Set ai.enabled: true and AI_API_KEY in .env to enable.",
+      "timestamp": "2026-06-19T09:07:25.188Z"
+    }
+  ]
+}

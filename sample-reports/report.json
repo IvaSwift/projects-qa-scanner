@@ -1,0 +1,261 @@
+{
+  "summary": {
+    "scannedAt": "2026-06-19T09:03:28.418Z",
+    "targetDir": "/tmp/work/qa-scanner-v2/demos/demo-project",
+    "stack": "auto-detected",
+    "byStatus": {
+      "Pass": 3,
+      "Warn": 5,
+      "Fail": 3,
+      "Skipped": 7
+    },
+    "bySeverity": {
+      "Critical": 3,
+      "High": 0,
+      "Medium": 2,
+      "Low": 3,
+      "Info": 10
+    },
+    "byLevel": {
+      "L1": 6,
+      "L2": 6,
+      "L3": 3,
+      "L4": 1,
+      "AI": 2
+    },
+    "narrative": "Scan found 3 failure(s) and 5 warning(s) across 18 total checks. 3 Critical issue(s) require immediate attention. Review Fail findings before merging or deploying."
+  },
+  "findings": [
+    {
+      "level": "L1",
+      "analyser": "L1:Stack",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Detected stack: Node.js / JavaScript.",
+      "recommendation": "No action needed.",
+      "timestamp": "2026-06-19T09:03:28.401Z",
+      "metadata": {
+        "primary": "node",
+        "detected": [
+          "node"
+        ]
+      }
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Manifest",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Dependency manifest found (package.json).",
+      "recommendation": "",
+      "timestamp": "2026-06-19T09:03:28.401Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lockfile",
+      "status": "Warn",
+      "severity": "Medium",
+      "finding": "No lock file found. Expected one of: package-lock.json, yarn.lock, pnpm-lock.yaml.",
+      "recommendation": "Commit a lock file to ensure reproducible installs across environments.",
+      "timestamp": "2026-06-19T09:03:28.404Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Gitignore",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No .gitignore found.",
+      "recommendation": "Add a .gitignore appropriate for your stack to avoid committing build artefacts and secrets.",
+      "timestamp": "2026-06-19T09:03:28.404Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lint",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No linter configuration found.",
+      "recommendation": "Add a linter (ESLint, Ruff, Checkstyle, etc.) and enforce it in CI.",
+      "timestamp": "2026-06-19T09:03:28.404Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:CI",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No CI configuration found (.github/workflows, .gitlab-ci.yml, etc.).",
+      "recommendation": "Add a CI pipeline that runs install, lint, and tests on every push and pull request.",
+      "timestamp": "2026-06-19T09:03:28.404Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "API key assignment detected in src/config.ts (line 8).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:03:28.414Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 8,
+        "patternId": "generic-api-key"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "Hardcoded JWT secret detected in src/config.ts (line 6).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:03:28.414Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 6,
+        "patternId": "jwt-secret"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "Hardcoded password detected in src/config.ts (line 7).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:03:28.414Z",
+      "metadata": {
+        "file": "src/config.ts",
+        "line": 7,
+        "patternId": "generic-password"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CVE",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "CVE check skipped via configuration (security.skipCveCheck: true).",
+      "recommendation": "Enable before deploying to production.",
+      "timestamp": "2026-06-19T09:03:28.414Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Headers",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — security header checks skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:03:28.414Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CORS",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — CORS check skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:03:28.414Z"
+    },
+    {
+      "level": "L3",
+      "analyser": "L3:Endpoints",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable API service — live endpoint contract checks skipped.",
+      "recommendation": "Start your service and add it to config.services to enable live API checks.",
+      "timestamp": "2026-06-19T09:03:28.414Z"
+    },
+    {
+      "level": "L3",
+      "analyser": "L3:OpenAPI",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No OpenAPI/Swagger specification found (checked openapi.yaml, swagger.yaml, and 8 common locations).",
+      "recommendation": "Add an OpenAPI spec to document and validate your API surface.",
+      "timestamp": "2026-06-19T09:03:28.414Z"
+    },
+    {
+      "level": "L3",
+      "analyser": "L3:Routes",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Static scan found 5 route(s): GET /health, GET /health, GET /api/users, POST /api/users, GET /admin.",
+      "recommendation": "Ensure all routes have a corresponding OpenAPI entry.",
+      "timestamp": "2026-06-19T09:03:28.415Z",
+      "metadata": {
+        "routes": [
+          "GET /health",
+          "GET /health",
+          "GET /api/users",
+          "POST /api/users",
+          "GET /admin"
+        ]
+      }
+    },
+    {
+      "level": "L4",
+      "analyser": "L4:Browser",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No UI service reachable and no ui.urls configured — Level 4 checks skipped.",
+      "recommendation": "Start the UI service and/or add ui.urls to config.",
+      "timestamp": "2026-06-19T09:03:28.415Z"
+    },
+    {
+      "level": "AI",
+      "analyser": "AI:Heuristic",
+      "status": "Warn",
+      "severity": "Medium",
+      "finding": "Found 15 TODO/FIXME/HACK marker(s) across 3 file(s). Highest concentrations: src/routes.ts (9), server.js (4), src/config.ts (2).",
+      "recommendation": "Review and resolve outstanding markers, especially FIXME and HACK. Set AI_API_KEY in .env for deeper AI-assisted code review.",
+      "timestamp": "2026-06-19T09:03:28.418Z",
+      "metadata": {
+        "totalMarkers": 15,
+        "filesAffected": 3,
+        "topFiles": [
+          {
+            "file": "server.js",
+            "markers": [
+              "HACK",
+              "TODO",
+              "FIXME",
+              "HACK"
+            ],
+            "count": 4
+          },
+          {
+            "file": "src/routes.ts",
+            "markers": [
+              "TODO",
+              "TODO",
+              "FIXME",
+              "HACK",
+              "TODO",
+              "FIXME",
+              "TODO",
+              "TODO",
+              "FIXME"
+            ],
+            "count": 9
+          },
+          {
+            "file": "src/config.ts",
+            "markers": [
+              "FIXME",
+              "TODO"
+            ],
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "level": "AI",
+      "analyser": "AI:LLM",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "AI_API_KEY not set — running heuristic fallback only.",
+      "recommendation": "⚠️  Set AI_API_KEY in .env to enable LLM-based code review (Anthropic claude-haiku, < $0.01/scan).",
+      "timestamp": "2026-06-19T09:03:28.418Z"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "summary": {
+    "scannedAt": "2026-06-19T09:07:30.048Z",
+    "targetDir": "/tmp/work/qa-scanner-v2/demos/demo-project-flutter",
+    "stack": "auto-detected",
+    "byStatus": {
+      "Pass": 4,
+      "Warn": 2,
+      "Fail": 1,
+      "Skipped": 4
+    },
+    "bySeverity": {
+      "Critical": 1,
+      "High": 0,
+      "Medium": 1,
+      "Low": 1,
+      "Info": 8
+    },
+    "byLevel": {
+      "L1": 6,
+      "L2": 4,
+      "L3": 0,
+      "L4": 0,
+      "AI": 1
+    },
+    "narrative": "Scan found 1 failure(s) and 2 warning(s) across 11 total checks. 1 Critical issue(s) require immediate attention. Review Fail findings before merging or deploying."
+  },
+  "findings": [
+    {
+      "level": "L1",
+      "analyser": "L1:Stack",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Detected stack: Flutter / Dart.",
+      "recommendation": "No action needed.",
+      "timestamp": "2026-06-19T09:07:30.026Z",
+      "metadata": {
+        "primary": "flutter",
+        "detected": [
+          "flutter"
+        ]
+      }
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Manifest",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Dependency manifest found (pubspec.yaml).",
+      "recommendation": "",
+      "timestamp": "2026-06-19T09:07:30.026Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lockfile",
+      "status": "Warn",
+      "severity": "Medium",
+      "finding": "No lock file found. Expected one of: pubspec.lock.",
+      "recommendation": "Commit a lock file to ensure reproducible installs across environments.",
+      "timestamp": "2026-06-19T09:07:30.026Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Gitignore",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": ".gitignore present.",
+      "recommendation": "",
+      "timestamp": "2026-06-19T09:07:30.026Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:Lint",
+      "status": "Pass",
+      "severity": "Info",
+      "finding": "Lint configuration found (analysis_options.yaml).",
+      "recommendation": "",
+      "timestamp": "2026-06-19T09:07:30.026Z"
+    },
+    {
+      "level": "L1",
+      "analyser": "L1:CI",
+      "status": "Warn",
+      "severity": "Low",
+      "finding": "No CI configuration found (.github/workflows, .gitlab-ci.yml, etc.).",
+      "recommendation": "Add a CI pipeline that runs install, lint, and tests on every push and pull request.",
+      "timestamp": "2026-06-19T09:07:30.026Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Secrets",
+      "status": "Fail",
+      "severity": "Critical",
+      "finding": "API key assignment detected in lib/config.dart (line 5).",
+      "recommendation": "Remove the secret immediately, rotate the credential, and load from environment variables or a secrets manager.",
+      "timestamp": "2026-06-19T09:07:30.047Z",
+      "metadata": {
+        "file": "lib/config.dart",
+        "line": 5,
+        "patternId": "generic-api-key"
+      }
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CVE",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "Dependency audit not yet supported for stack \"flutter\" — only Node/TypeScript via npm audit.",
+      "recommendation": "Run an ecosystem-appropriate tool manually: pip-audit (Python), govulncheck (Go), OWASP dependency-check (Java).",
+      "timestamp": "2026-06-19T09:07:30.047Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:Headers",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — security header checks skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:07:30.047Z"
+    },
+    {
+      "level": "L2",
+      "analyser": "L2:CORS",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "No reachable service — CORS check skipped.",
+      "recommendation": "Start a service and add it under \"services\" in config to enable runtime security checks.",
+      "timestamp": "2026-06-19T09:07:30.047Z"
+    },
+    {
+      "level": "AI",
+      "analyser": "AI:LLM",
+      "status": "Skipped",
+      "severity": "Info",
+      "finding": "AI-assisted code review disabled in config (ai.enabled: false).",
+      "recommendation": "Set ai.enabled: true and AI_API_KEY in .env to enable.",
+      "timestamp": "2026-06-19T09:07:30.048Z"
+    }
+  ]
+}
