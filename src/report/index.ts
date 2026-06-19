@@ -115,30 +115,49 @@ function toMarkdown(result: ScanResult): string {
 
 // ── HTML ──────────────────────────────────────────────────────────────────────
 
+function escapeHtml(s: string): string {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
 function toHtml(result: ScanResult): string {
   const { summary, findings } = result;
 
-  const groupedRows = LEVEL_ORDER.map(lvl => {
-    const group = findings.filter(f => f.level === lvl);
-    if (!group.length) return '';
-    const header = `<tr><td colspan="5" style="background:#1F497D;color:#fff;font-weight:700;padding:10px 14px;">${LEVEL_LABEL[lvl]}</td></tr>`;
-    const rows = group.map(f => `
-      <tr style="background:${STATUS_BG[f.status]}">
-        <td style="color:${STATUS_COLOR[f.status]};font-weight:700;white-space:nowrap">${STATUS_EMOJI[f.status]} ${f.status}</td>
-        <td><code style="font-size:11px">${f.analyser}</code></td>
-        <td>${f.finding}</td>
-        <td style="font-weight:700;white-space:nowrap">${f.severity}</td>
-        <td style="font-size:12px">${f.recommendation || '—'}</td>
-      </tr>`).join('');
-    return header + rows;
-  }).join('');
+  // Levels that actually have findings (for nav links)
+  const activeLevels = LEVEL_ORDER.filter(lvl => findings.some(f => f.level === lvl));
 
-  const badgeHtml = (['Pass','Warn','Fail','Skipped'] as Status[])
-    .map(s => `<div style="background:${STATUS_BG[s]};color:${STATUS_COLOR[s]};padding:8px 16px;border-radius:6px;font-weight:700;">${STATUS_EMOJI[s]} ${s}: ${summary.byStatus[s]}</div>`)
+  // Nav: one clickable chip per active level
+  const nav = activeLevels
+    .map(lvl => `<a href="#level-${lvl}" class="nav-chip">${LEVEL_LABEL[lvl]}</a>`)
     .join('');
 
-  const sevBadges = SEV_ORDER.filter(s => summary.bySeverity[s] > 0)
-    .map(s => `<div style="background:#eee;color:#333;padding:8px 16px;border-radius:6px;font-weight:700;">${s}: ${summary.bySeverity[s]}</div>`)
+  // Sections: each level gets its own <section id="level-X"> with a table
+  const sections = activeLevels.map(lvl => {
+    const group = findings.filter(f => f.level === lvl);
+    const rows = group.map(f => `
+      <tr class="row-${f.status.toLowerCase()}">
+        <td><span class="badge badge-${f.status.toLowerCase()}">${STATUS_EMOJI[f.status]} ${f.status}</span></td>
+        <td><span class="badge badge-sev-${f.severity.toLowerCase()}">${f.severity}</span></td>
+        <td><code>${escapeHtml(f.analyser)}</code></td>
+        <td>${escapeHtml(f.finding)}</td>
+        <td class="rec">${escapeHtml(f.recommendation || '—')}</td>
+      </tr>`).join('');
+    return `
+    <section id="level-${lvl}">
+      <h2>${LEVEL_LABEL[lvl]}</h2>
+      <table>
+        <thead><tr><th>Status</th><th>Severity</th><th>Analyser</th><th>Finding</th><th>Recommendation</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </section>`;
+  }).join('');
+
+  // Summary cards
+  const statusCards = (['Pass','Warn','Fail','Skipped'] as Status[])
+    .map(s => `<div class="card card-${s.toLowerCase()}"><div class="card-num">${summary.byStatus[s]}</div><div class="card-label">${s}</div></div>`)
+    .join('');
+
+  const sevCards = SEV_ORDER.filter(s => summary.bySeverity[s] > 0)
+    .map(s => `<div class="card card-sev"><div class="card-num">${summary.bySeverity[s]}</div><div class="card-label">${s}</div></div>`)
     .join('');
 
   return `<!DOCTYPE html>
@@ -149,29 +168,75 @@ function toHtml(result: ScanResult): string {
 <title>QA Scan Report</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f5f7fa; color: #222; font-size: 14px; }
-  h1   { color: #1F497D; margin-bottom: 4px; }
-  .meta { color: #888; font-size: 12px; margin-bottom: 16px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f5f7fa; color: #222; font-size: 14px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+  h1 { color: #1F497D; margin: 0 0 4px; font-size: 1.75rem; }
+  h2 { margin: 0 0 12px; font-size: 1.1rem; color: #1F497D; }
+  .meta { color: #888; font-size: 12px; margin-bottom: 14px; }
   .narrative { background: #EBF2FB; border-left: 4px solid #2E75B6; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; }
-  .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  th { background: #1F497D; color: #fff; padding: 10px 14px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  td { padding: 9px 14px; border-bottom: 1px solid #eee; vertical-align: top; }
+
+  /* Nav */
+  nav.level-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .nav-chip { text-decoration: none; color: #2E75B6; background: #fff; border: 1px solid #c8d8ec; border-radius: 20px; padding: 5px 14px; font-size: 13px; font-weight: 500; transition: background 0.15s; }
+  .nav-chip:hover { background: #EBF2FB; }
+
+  /* Summary cards */
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 18px; text-align: center; min-width: 80px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .card-num { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #777; margin-top: 2px; }
+  .card-pass  .card-num { color: #1e7e34; }
+  .card-warn  .card-num { color: #997404; }
+  .card-fail  .card-num { color: #c0392b; }
+  .card-skipped .card-num { color: #607d8b; }
+  .card-sev .card-num { color: #333; }
+
+  /* Sections */
+  section { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); scroll-margin-top: 16px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #1F497D; color: #fff; padding: 9px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
   tr:last-child td { border-bottom: none; }
-  code { font-family: monospace; font-size: 11px; background: #f0f4fa; padding: 2px 5px; border-radius: 3px; }
+  .rec { font-size: 12px; color: #555; }
+
+  /* Row accents */
+  .row-fail td:first-child  { border-left: 3px solid #c0392b; }
+  .row-warn td:first-child  { border-left: 3px solid #997404; }
+  .row-pass td:first-child  { border-left: 3px solid #1e7e34; }
+  .row-skipped td:first-child { border-left: 3px solid #b0bec5; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-pass    { background: #e6f4ea; color: #1e7e34; }
+  .badge-warn    { background: #fff8e1; color: #997404; }
+  .badge-fail    { background: #fdecea; color: #c0392b; }
+  .badge-skipped { background: #eceff1; color: #607d8b; }
+  .badge-sev-critical { background: #c0392b; color: #fff; }
+  .badge-sev-high     { background: #e67e22; color: #fff; }
+  .badge-sev-medium   { background: #f1c40f; color: #333; }
+  .badge-sev-low      { background: #d6eaf8; color: #2471a3; }
+  .badge-sev-info     { background: #eceff1; color: #607d8b; }
+
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: #f0f4fa; padding: 2px 5px; border-radius: 3px; }
+  footer { color: #bbb; font-size: 11px; margin-top: 8px; }
 </style>
 </head>
 <body>
-<h1>🔍 QA Scan Report</h1>
-<div class="meta">Scanned: ${summary.scannedAt} &nbsp;·&nbsp; Target: <code>${summary.targetDir}</code> &nbsp;·&nbsp; Stack: ${summary.stack}</div>
-<div class="narrative">${summary.narrative}</div>
-<div class="badges">${badgeHtml}${sevBadges}</div>
-<table>
-  <thead><tr>
-    <th>Status</th><th>Analyser</th><th>Finding</th><th>Severity</th><th>Recommendation</th>
-  </tr></thead>
-  <tbody>${groupedRows}</tbody>
-</table>
+<div class="container">
+  <h1>🔍 QA Scan Report</h1>
+  <div class="meta">Scanned: ${summary.scannedAt} &nbsp;·&nbsp; Target: <code>${escapeHtml(summary.targetDir)}</code> &nbsp;·&nbsp; Stack: ${escapeHtml(summary.stack)}</div>
+  <div class="narrative">${escapeHtml(summary.narrative)}</div>
+
+  <div class="cards">${statusCards}${sevCards}</div>
+
+  <nav class="level-nav">${nav}</nav>
+
+  ${sections}
+
+  <footer>Generated by qa-scanner v2.0.0</footer>
+</div>
 </body></html>`;
 }
 
